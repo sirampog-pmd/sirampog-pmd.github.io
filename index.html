@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kecamatan Sirampog — Dashboard Digital</title>
+  <link rel="shortcut icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070b14;
+      --surface: rgba(13, 20, 38, 0.78);
+      --surface-strong: rgba(16, 25, 48, 0.9);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-gold: rgba(226, 184, 66, 0.65);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent-gold: #e2b842;
+      --accent-blue: #38bdf8;
+      --orbit-size: 560px;
+      --node-size: 108px;
+      --orbit-duration: 46s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.55;
+    }
+
+    /* ================= BACKGROUND ZOOM-IN BERGANTIAN (4 GAMBAR) ================= */
+    .bg-slideshow {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background: var(--bg-dark);
+    }
+
+    .bg-slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transform: scale(1);
+      will-change: transform, opacity;
+      animation: zoomCycle 24s infinite ease-in-out;
+    }
+
+    .bg-slide:nth-child(1) {
+      background-image: url('gerbang.png');
+      animation-delay: 0s;
+    }
+
+    .bg-slide:nth-child(2) {
+      background-image: url('kantor.png');
+      animation-delay: 6s;
+    }
+
+    .bg-slide:nth-child(3) {
+      background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1920&q=80');
+      animation-delay: 12s;
+    }
+
+    .bg-slide:nth-child(4) {
+      background-image: url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1920&q=80');
+      animation-delay: 18s;
+    }
+
+    @keyframes zoomCycle {
+      0% { opacity: 0; transform: scale(1); }
+      5% { opacity: 1; }
+      25% { opacity: 1; }
+      32% { opacity: 0; transform: scale(1.14); }
+      100% { opacity: 0; transform: scale(1.14); }
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(6, 10, 20, 0.8) 0%, rgba(9, 15, 30, 0.72) 50%, rgba(5, 9, 18, 0.9) 100%),
+        radial-gradient(circle at 50% 52%, rgba(226, 184, 66, 0.11), transparent 55%);
+      backdrop-filter: blur(2px);
+    }
+
+    /* ================= HEADER ================= */
+    .topbar {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(8, 13, 25, 0.62);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 15px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(226, 184, 66, 0.22), rgba(56, 189, 248, 0.16));
+      border: 1px solid var(--border-gold);
+      display: grid;
+      place-items: center;
+      color: var(--accent-gold);
+    }
+
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .official-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      background: rgba(226, 184, 66, 0.12);
+      border: 1px solid rgba(226, 184, 66, 0.35);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    /* ================= LAYOUT UTAMA ================= */
+    .main {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .header-intro {
+      text-align: center;
+      max-width: 720px;
+      margin-bottom: 34px;
+      animation: fadeIn 0.75s ease both;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+    }
+
+    .header-intro h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .header-intro h1 span {
+      background: linear-gradient(90deg, #ffffff 0%, var(--accent-gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-intro p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* ================= SISTEM MENU ORBIT ================= */
+    .orbit-stage {
+      position: relative;
+      width: var(--orbit-size);
+      height: var(--orbit-size);
+      display: grid;
+      place-items: center;
+      margin: 12px auto 24px;
+    }
+
+    .orbit-ring-outer {
+      position: absolute;
+      inset: calc(var(--node-size) / 2);
+      border-radius: 50%;
+      border: 1px dashed rgba(226, 184, 66, 0.35);
+      box-shadow: inset 0 0 40px rgba(56, 189, 248, 0.06);
+      pointer-events: none;
+    }
+
+    .orbit-ring-inner {
+      position: absolute;
+      inset: calc(var(--node-size) / 2 + 54px);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      pointer-events: none;
+    }
+
+    .orbit-rotator {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      animation: orbitSpin var(--orbit-duration) linear infinite;
+      will-change: transform;
+    }
+
+    .orbit-stage:hover .orbit-rotator,
+    .orbit-stage.is-paused .orbit-rotator {
+      animation-play-state: paused;
+    }
+
+    .orbit-stage:hover .orbit-node,
+    .orbit-stage.is-paused .orbit-node {
+      animation-play-state: paused;
+    }
+
+    /* Posisi 5 node di sudut orbit (360° / 5 = 72° per node) */
+    .orbit-node {
+      --angle: 0deg;
+      --radius: calc(var(--orbit-size) / 2 - var(--node-size) / 2);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: var(--node-size);
+      height: var(--node-size);
+      margin-top: calc(var(--node-size) / -2);
+      margin-left: calc(var(--node-size) / -2);
+      transform: rotate(var(--angle)) translate(var(--radius)) rotate(calc(-1 * var(--angle)));
+      z-index: 4;
+    }
+
+    /* 5 node: -90°, -18°, 54°, 126°, 198° (jarak 72° rata) */
+    .orbit-node:nth-child(1) { --angle: -90deg; }
+    .orbit-node:nth-child(2) { --angle: -18deg; }
+    .orbit-node:nth-child(3) { --angle: 54deg; }
+    .orbit-node:nth-child(4) { --angle: 126deg; }
+    .orbit-node:nth-child(5) { --angle: 198deg; }
+
+    .orbit-link {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      text-decoration: none;
+      color: var(--text-main);
+      background: var(--surface-strong);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(14px);
+      animation: counterSpin var(--orbit-duration) linear infinite;
+      transition:
+        transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .orbit-link:hover,
+    .orbit-link:focus-visible,
+    .orbit-link.is-active {
+      border-color: var(--border-gold);
+      background: rgba(24, 36, 68, 0.96);
+      box-shadow: 0 0 0 4px rgba(226, 184, 66, 0.16), 0 18px 40px rgba(0, 0, 0, 0.65);
+      outline: none;
+    }
+
+    .orbit-icon {
+      color: var(--accent-gold);
+      margin-bottom: 5px;
+      display: inline-flex;
+      transition: transform 0.3s ease;
+    }
+
+    .orbit-link:hover .orbit-icon,
+    .orbit-link.is-active .orbit-icon {
+      transform: scale(1.12);
+      color: #fde047;
+    }
+
+    .orbit-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.2;
+      max-width: 88px;
+    }
+
+    .orbit-tag {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      margin-top: 3px;
+      letter-spacing: 0.04em;
+    }
+
+    /* ================= PUSAT ORBIT ================= */
+    .orbit-center {
+      position: absolute;
+      z-index: 5;
+      width: 248px;
+      min-height: 248px;
+      border-radius: 50%;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: radial-gradient(circle at 30% 25%, rgba(28, 42, 78, 0.92), rgba(10, 16, 32, 0.95));
+      border: 1.5px solid rgba(226, 184, 66, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(226, 184, 66, 0.08);
+      backdrop-filter: blur(18px);
+    }
+
+    .center-code {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+    }
+
+    .center-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .center-desc {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      line-height: 1.42;
+      margin-bottom: 14px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .center-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #090d16;
+      background: linear-gradient(135deg, #f3d06b, var(--accent-gold));
+      box-shadow: 0 8px 20px rgba(226, 184, 66, 0.3);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .center-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 26px rgba(226, 184, 66, 0.45);
+    }
+
+    /* Bilah pintasan cepat — INDEPENDEN dari orbit */
+    .quick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .quick-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-main);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    }
+
+    .quick-pill:hover,
+    .quick-pill:focus-visible,
+    .quick-pill.is-active {
+      border-color: var(--border-gold);
+      background: rgba(226, 184, 66, 0.16);
+      transform: translateY(-2px);
+      outline: none;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes counterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= FOOTER ================= */
+    .footer {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 18px 24px 32px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= RESPONSIVE MOBILE ================= */
+    @media (max-width: 640px) {
+      :root {
+        --orbit-size: 340px;
+        --node-size: 82px;
+      }
+
+      .orbit-ring-inner {
+        inset: calc(var(--node-size) / 2 + 30px);
+      }
+
+      .orbit-center {
+        width: 164px;
+        min-height: 164px;
+        padding: 14px 12px;
+      }
+
+      .center-code {
+        font-size: 0.58rem;
+        margin-bottom: 3px;
+      }
+
+      .center-title {
+        font-size: 0.82rem;
+        margin-bottom: 4px;
+      }
+
+      .center-desc {
+        display: none;
+      }
+
+      .center-btn {
+        padding: 6px 11px;
+        font-size: 0.7rem;
+      }
+
+      .orbit-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .orbit-label {
+        font-size: 0.65rem;
+        max-width: 70px;
+      }
+
+      .orbit-tag {
+        display: none;
+      }
+
+      .official-badge span:last-child {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-slide, .status-dot, .orbit-rotator, .orbit-link, .header-intro {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Animasi Zoom-In Bergantian (4 Gambar) -->
+  <div class="bg-slideshow" aria-hidden="true">
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+    <div class="bg-slide"></div>
+  </div>
+  <div class="bg-overlay" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">KECAMATAN SIRAMPOG</div>
+          <div class="brand-subtitle">Dashboard Digital</div>
+        </div>
+      </a>
+
+      <div class="official-badge">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Menu Aktif</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <main class="main" id="top">
+    <section class="header-intro">
+      <div class="kicker">Dashboard Digital</div>
+      <h1>Kantor Kecamatan <span>Sirampog</span></h1>
+    </section>
+
+    <!-- Sistem Menu Orbit -->
+    <section class="orbit-stage" id="orbitStage" aria-label="Menu Orbit Layanan">
+      <div class="orbit-ring-outer" aria-hidden="true"></div>
+      <div class="orbit-ring-inner" aria-hidden="true"></div>
+
+      <!-- Panel Pusat Orbit -->
+      <div class="orbit-center" id="orbitCenter">
+        <div class="center-code" id="centerCode">MENU 01</div>
+        <h2 class="center-title" id="centerTitle">Layanan Aduan</h2>
+        <p class="center-desc" id="centerDesc">Platform digital layanan pengaduan masyarakat Kecamatan Sirampog.</p>
+        <a href="https://sirampog-pmd.github.io/aduan/" target="_blank" rel="noopener noreferrer" class="center-btn" id="centerBtn">
+          <span>Buka Halaman</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Node Menu yang Mengorbit -->
+      <div class="orbit-rotator" id="orbitRotator">
+        <!-- Node 1 -->
+        <div class="orbit-node">
+          <a
+            href="https://sirampog-pmd.github.io/aduan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="orbit-link is-active"
+            data-code="MENU 01"
+            data-title="Layanan Aduan"
+            data-desc="Platform digital layanan pengaduan masyarakat Kecamatan Sirampog."
+          >
+            <span class="orbit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/>
+              </svg>
+            </span>
+            <span class="orbit-label">Layanan Aduan</span>
+            <span class="orbit-tag">KLIK BUKA</span>
+          </a>
+        </div>
+
+        <!-- Node 2 -->
+        <div class="orbit-node">
+          <a
+            href="https://sirampog-pmd.github.io/surat/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="orbit-link"
+            data-code="MENU 02"
+            data-title="Layanan Administrasi & Persuratan"
+            data-desc="Pengajuan dokumen resmi, verifikasi berkas, permohonan layanan, dan cek status."
+          >
+            <span class="orbit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </span>
+            <span class="orbit-label">Administrasi</span>
+            <span class="orbit-tag">KLIK BUKA</span>
+          </a>
+        </div>
+
+        <!-- Node 3 -->
+        <div class="orbit-node">
+          <a
+            href="https://sirampog-pmd.github.io/data-pmd/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="orbit-link"
+            data-code="MENU 03"
+            data-title="PMD In Figure"
+            data-desc="Ruang Visualisasi Grafik dan data statistik."
+          >
+            <span class="orbit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+            </span>
+            <span class="orbit-label">PMD in Figure</span>
+            <span class="orbit-tag">KLIK BUKA</span>
+          </a>
+        </div>
+
+        <!-- Node 4 -->
+        <div class="orbit-node">
+          <a
+            href="https://sirampog-pmd.github.io/berita/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="orbit-link"
+            data-code="MENU 04"
+            data-title="PMD Bergerak"
+            data-desc="Ruang dokumentasi kegiatan Seksi PMD Kecamatan Sirampog."
+          >
+            <span class="orbit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </span>
+            <span class="orbit-label">PMD Bergerak</span>
+            <span class="orbit-tag">KLIK BUKA</span>
+          </a>
+        </div>
+
+        <!-- Node 5 -->
+        <div class="orbit-node">
+          <a
+            href="https://sirampog-pmd.github.io/monev/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="orbit-link"
+            data-code="MENU 05"
+            data-title="Monitoring & Evaluasi"
+            data-desc="Ruang pemantauan dan evaluasi program Seksi PMD Kecamatan Sirampog."
+          >
+            <span class="orbit-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M9 11l3 3L22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <span class="orbit-label">Monev</span>
+            <span class="orbit-tag">KLIK BUKA</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pintasan Cepat — INDEPENDEN, link sendiri tidak terikat orbit -->
+    <nav class="quick-bar" aria-label="Pintasan Link Cepat">
+	  <a href="https://script.google.com/macros/s/AKfycbz4eknTzyi6bsJZhfeI8jAVMeHqc4JP92Xd4NeqqwbF4g8Og86bfxcQ3gBZfWLh080e/exec"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 01"
+		 data-title="WEB GIS Kec. Sirampog"
+		 data-desc="Informasi Geografis Kec. Sirampog, Telusuri dan interaksi data berbasis lokasi.">
+		WEB GIS Sirampog
+	  </a>
+
+	  <a href="https://sirampog-pmd.github.io/lppd/"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 02"
+		 data-title="LPPD & LKPPD Desa"
+		 data-desc="Penyusunan LPPD dan LKPPD Berbasis AI untuk Desa di Kecamatan Sirampog.">
+		LPPD Desa
+	  </a>
+
+	  <a href="https://sirampog-pmd.github.io/pengawasan/"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 03"
+		 data-title="Pengawasan Camat"
+		 data-desc="Formulir Pengawasan Camat Berdasar Permendagri No 73 Tahun 2020.">
+		Pengawasan Camat
+	  </a>
+
+	  <a href="https://sirampog-pmd.github.io/musrenbang/"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 04"
+		 data-title="Musrenbang SKPD"
+		 data-desc="Musyawarah Perencanaan Pembangunan SKPD Di Kecamatan.">
+		Musrenbang
+	  </a>
+
+	  <a href="https://sirampog-pmd.github.io/cuaca/"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 05"
+		 data-title="Monitoring Cuaca"
+		 data-desc="Sistem Monitoring Curah Hujan Realtime dan telemetri hidrologi.">
+		Monitoring Cuaca
+	  </a>
+	  <a href="https://sirampog-pmd.github.io/mobil-siaga/"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 06"
+		 data-title="Mobil Siaga"
+		 data-desc="Sistem Digital Layanan Pemesanan Mobil Siaga & Darurat Desa.">
+		Siaga Desa
+	  </a>
+	  <a href="https://sirampog-pmd.github.io/pasar-desa/"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 07"
+		 data-title="Pasar Desa"
+		 data-desc="Dukung pengusaha lokal, temukan produk berkualitas langsung dari desa.">
+		Pasar Desa
+	  </a>
+	  <a href="https://script.google.com/macros/s/AKfycbz_ffbMavgcLJyeqSEMBRsmGaZOj2vzJigkF0PmXnT7H14HT_Q0VD5wvdM2J-CEh9qL/exec"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 08"
+		 data-title="Digitalisasi Perencanaan Desa"
+		 data-desc="Sistem Informasi Perencanaan Pembangunan Berbasis Partisipasi Masyarakat Desa.">
+		SIP Desa
+	  </a>
+	  <a href="https://script.google.com/macros/s/AKfycbyrCRRiVXjzYr_LlRg3UHfyDf1AVJsWz3_mENjtsNXQ9yg0z80KX9-VYd9g1mDYXxVgIg/exec"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 09"
+		 data-title="Layanan Bansos"
+		 data-desc="Transparansi Penyaluran Bantuan Sosial Kecamatan Sirampog.">
+		Publikasi Bansos
+	  </a>
+	  <a href="https://sirampog-pmd.github.io/umkm/"
+		 target="_blank" rel="noopener noreferrer"
+		 class="quick-pill"
+		 data-code="LINK 10"
+		 data-title="Ekonomi Kreatif & UMKM"
+		 data-desc="EKRAF Profiling, dirancang untuk pendataan, pemetaan spasial, dan analisis pelaku ekonomi kreatif.">
+		Ekraf & UMKM
+	  </a>
+	</nav>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <span>© 2026 Portal Layanan Digital Kantor Kecamatan Sirampog.</span>
+    <span>Klik node orbit atau tombol tengah untuk membuka halaman layanan.</span>
+  </footer>
+
+  <script>
+  (function () {
+    const stage = document.getElementById('orbitStage');
+    const orbitLinks = Array.from(document.querySelectorAll('.orbit-link'));
+    const quickPills = Array.from(document.querySelectorAll('.quick-pill'));
+    const centerCode = document.getElementById('centerCode');
+    const centerTitle = document.getElementById('centerTitle');
+    const centerDesc = document.getElementById('centerDesc');
+    const centerBtn = document.getElementById('centerBtn');
+
+    // Update panel tengah dari sumber (node orbit ATAU quick-pill)
+    function updateCenter(source) {
+      centerCode.textContent = source.dataset.code || '';
+      centerTitle.textContent = source.dataset.title || '';
+      centerDesc.textContent = source.dataset.desc || '';
+      centerBtn.setAttribute('href', source.getAttribute('href'));
+    }
+
+    // Klik node orbit → update panel tengah + pause orbit
+    orbitLinks.forEach((link, index) => {
+      const handler = () => {
+        orbitLinks.forEach((el, i) => el.classList.toggle('is-active', i === index));
+        quickPills.forEach(el => el.classList.remove('is-active'));
+        updateCenter(link);
+        stage.classList.add('is-paused');
+      };
+      link.addEventListener('mouseenter', handler);
+      link.addEventListener('focus', handler);
+      link.addEventListener('click', handler);
+    });
+
+    // Klik quick-pill → update panel tengah dari quick-pill + pause orbit
+    quickPills.forEach((pill) => {
+      const handler = () => {
+        quickPills.forEach(el => el.classList.remove('is-active'));
+        pill.classList.add('is-active');
+        orbitLinks.forEach(el => el.classList.remove('is-active'));
+        updateCenter(pill);
+        stage.classList.add('is-paused');
+      };
+      pill.addEventListener('mouseenter', handler);
+      pill.addEventListener('focus', handler);
+      pill.addEventListener('click', handler);
+    });
+
+    stage.addEventListener('mouseleave', () => {
+      stage.classList.remove('is-paused');
+    });
+  })();
+</script>
+</body>
+</html>
