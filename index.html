@@ -711,6 +711,182 @@
         animation: none !important;
       }
     }
+	/* ================= ANIMATED TICKER / MARQUEE MODERN ================= */
+    .news-ticker-wrap {
+      max-width: 1220px;
+      margin: 14px auto 0;
+      padding: 0 24px;
+    }
+
+    .news-ticker {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(13, 21, 41, 0.88), rgba(18, 30, 58, 0.82));
+      border: 1px solid rgba(226, 184, 66, 0.35);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.35),
+        0 0 20px rgba(226, 184, 66, 0.08);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+    }
+
+    /* Garis kilau tipis di bagian atas ticker */
+    .news-ticker::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(250, 204, 21, 0.65),
+        rgba(56, 189, 248, 0.6),
+        transparent
+      );
+      opacity: 0.8;
+    }
+
+    .ticker-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #090d16;
+      background: linear-gradient(135deg, #fde047, var(--accent-gold));
+      box-shadow: 0 0 14px rgba(226, 184, 66, 0.4);
+      z-index: 2;
+    }
+
+    .ticker-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #090d16;
+      animation: tickerPing 1.6s ease-in-out infinite;
+    }
+
+    @keyframes tickerPing {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.55; }
+    }
+
+    .ticker-viewport {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 3.5%,
+        #000 96.5%,
+        transparent 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 3.5%,
+        #000 96.5%,
+        transparent 100%
+      );
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: tickerScroll 26s linear infinite;
+    }
+
+    /* Jeda halus saat kursor diarahkan agar teks mudah dibaca */
+    .news-ticker:hover .ticker-track {
+      animation-play-state: paused;
+    }
+
+    .ticker-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 22px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #f8fafc;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .ticker-item strong {
+      background: linear-gradient(90deg, #fde047, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    .ticker-sep {
+      color: var(--accent-gold);
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    @keyframes tickerScroll {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .news-ticker-wrap {
+        padding: 0 16px;
+        margin-top: 12px;
+      }
+
+      .news-ticker {
+        border-radius: 16px;
+        padding: 8px 10px;
+        gap: 10px;
+      }
+
+      .ticker-badge {
+        padding: 4px 9px;
+        font-size: 0.62rem;
+      }
+
+      .ticker-item {
+        font-size: 0.76rem;
+        padding: 0 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-slide,
+      .status-dot,
+      .official-badge,
+      .official-badge::before,
+      .ticker-pulse,
+      .ticker-track {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -746,6 +922,43 @@
       </div>
     </div>
   </header>
+  
+  <div class="news-ticker-wrap" role="region" aria-label="Pengumuman Kecamatan Sirampog">
+    <div class="news-ticker">
+      <span class="ticker-badge">
+        <span class="ticker-pulse" aria-hidden="true"></span>
+        <span>Info Publik</span>
+      </span>
+
+      <div class="ticker-viewport">
+        <div class="ticker-track">
+          <!-- Grup 1 -->
+          <div class="ticker-group">
+            <span class="ticker-item">
+              Menuju Sirampog Hebat — <strong>“BREBES BERES”</strong> (Berkeadaban, Ekonomi Tangguh, Responsif, Edukatif, Sehat, dan Sejahtera)
+            </span>
+            <span class="ticker-sep" aria-hidden="true">✦</span>
+            <span class="ticker-item">
+              Pelayanan Digital Terpadu <strong>Kecamatan Sirampog</strong> — Cepat, Transparan &amp; Ramah Warga
+            </span>
+            <span class="ticker-sep" aria-hidden="true">✦</span>
+          </div>
+
+          <!-- Grup 2 (Duplikat agar loop mulus tanpa jeda) -->
+          <div class="ticker-group" aria-hidden="true">
+            <span class="ticker-item">
+              Menuju Sirampog Hebat — <strong>“BREBES BERES”</strong> (Berkeadaban, Ekonomi Tangguh, Responsif, Edukatif, Sehat, dan Sejahtera)
+            </span>
+            <span class="ticker-sep" aria-hidden="true">✦</span>
+            <span class="ticker-item">
+              Pelayanan Digital Terpadu <strong>Kecamatan Sirampog</strong> — Cepat, Transparan &amp; Ramah Warga
+            </span>
+            <span class="ticker-sep" aria-hidden="true">✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Konten Utama -->
   <main class="main" id="top">
