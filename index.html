@@ -436,6 +436,12 @@
       animation-play-state: paused;
     }
 
+    /* PENTING: ikut hentikan counterSpin pada orbit-link agar teks tidak miring saat pause */
+    .orbit-stage:hover .orbit-link,
+    .orbit-stage.is-paused .orbit-link {
+      animation-play-state: paused;
+    }
+
     /* Posisi 5 node di sudut orbit (360° / 5 = 72° per node) */
     .orbit-node {
       --angle: 0deg;
@@ -533,7 +539,9 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      background: radial-gradient(circle at 30% 25%, rgba(28, 42, 78, 0.92), rgba(10, 16, 32, 0.95));
+      /* background: radial-gradient(circle at 30% 25%, rgba(28, 42, 78, 0.92), rgba(10, 16, 32, 0.95)); */
+	  background: radial-gradient(circle at 30% 25%, rgba(16, 26, 52, 0.75), rgba(7, 11, 22, 0.95)),
+		url('favicon.png') center / cover no-repeat;
       border: 1.5px solid rgba(226, 184, 66, 0.45);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 0 30px rgba(226, 184, 66, 0.08);
       backdrop-filter: blur(18px);
@@ -868,7 +876,9 @@
 	  }
 
 	  .ticker-badge {
-		display: none;
+		padding: 3px 5px;
+		font-size: 0.41rem;
+		max-width: 63px;
 	  }
 
 	  .ticker-track {
@@ -964,7 +974,7 @@
       </div>
     </div>
   </div>
-
+  
   <!-- Konten Utama -->
   <main class="main" id="top">
     <section class="header-intro">
