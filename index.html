@@ -151,17 +151,182 @@
     }
 
     .official-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-gold);
-      background: rgba(226, 184, 66, 0.12);
-      border: 1px solid rgba(226, 184, 66, 0.35);
-    }
+	  --glow-color: rgba(250, 204, 21, 0.55);
+	  --glow-soft: rgba(226, 184, 66, 0.25);
+	  --border-active: rgba(253, 224, 71, 0.9);
+	  --shine-color: rgba(255, 255, 255, 0.38);
+
+	  position: relative;
+	  overflow: hidden;
+	  display: inline-flex;
+	  align-items: center;
+	  gap: 8px;
+	  padding: 7px 16px;
+	  border-radius: 999px;
+	  font-size: 0.78rem;
+	  font-weight: 700;
+	  letter-spacing: 0.02em;
+	  color: #fef08a;
+	  background: linear-gradient(
+		120deg,
+		rgba(226, 184, 66, 0.22),
+		rgba(245, 158, 11, 0.1),
+		rgba(56, 189, 248, 0.14)
+	  );
+	  background-size: 180% 180%;
+	  border: 1px solid rgba(250, 204, 21, 0.55);
+	  box-shadow:
+		0 0 14px var(--glow-soft),
+		0 0 26px rgba(226, 184, 66, 0.1),
+		inset 0 0 10px rgba(255, 255, 255, 0.08);
+	  backdrop-filter: blur(10px);
+	  cursor: default;
+	  animation: badgeGlow 3.2s ease-in-out infinite;
+	  transition:
+		transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 0.28s ease,
+		box-shadow 0.28s ease,
+		color 0.28s ease,
+		background-position 0.5s ease;
+	}
+
+	/* Kilau cahaya berjalan */
+	.official-badge::before {
+	  content: "";
+	  position: absolute;
+	  top: 0;
+	  left: -125%;
+	  width: 72%;
+	  height: 100%;
+	  background: linear-gradient(
+		90deg,
+		transparent,
+		var(--shine-color),
+		transparent
+	  );
+	  transform: skewX(-24deg);
+	  animation: badgeShimmer 4.5s ease-in-out infinite;
+	  pointer-events: none;
+	}
+
+	/* Efek hover interaktif: pendar menguat, bergeser gradien, dan dot membesar */
+	.official-badge:hover {
+	  transform: translateY(-2px) scale(1.03);
+	  background-position: 100% 50%;
+	  border-color: var(--border-active);
+	  color: #ffffff;
+	  box-shadow:
+		0 0 18px var(--glow-color),
+		0 0 38px var(--glow-soft),
+		0 8px 22px rgba(0, 0, 0, 0.35),
+		inset 0 0 14px rgba(255, 255, 255, 0.18);
+	}
+
+	.official-badge:hover::before {
+	  animation: badgeShimmerHover 0.85s ease forwards;
+	}
+
+	.official-badge:hover .status-dot {
+	  transform: scale(1.35);
+	  box-shadow: 0 0 14px #4ade80;
+	}
+
+	.official-badge:active {
+	  transform: translateY(0) scale(0.99);
+	}
+
+	@keyframes badgeGlow {
+	  0%, 100% {
+		box-shadow:
+		  0 0 12px var(--glow-soft),
+		  0 0 24px rgba(226, 184, 66, 0.08),
+		  inset 0 0 8px rgba(255, 255, 255, 0.06);
+	  }
+	  50% {
+		box-shadow:
+		  0 0 18px var(--glow-color),
+		  0 0 34px var(--glow-soft),
+		  inset 0 0 14px rgba(255, 255, 255, 0.14);
+	  }
+	}
+
+	@keyframes badgeShimmer {
+	  0% {
+		left: -125%;
+		opacity: 0;
+	  }
+	  20% {
+		opacity: 1;
+	  }
+	  55%, 100% {
+		left: 165%;
+		opacity: 0;
+	  }
+	}
+
+	@keyframes badgeShimmerHover {
+	  0% {
+		left: -125%;
+		opacity: 0.9;
+	  }
+	  100% {
+		left: 165%;
+		opacity: 0;
+	  }
+	}
+	
+	/* Variasi 1: Biru Langit / Cyan */
+	.official-badge--cyan {
+	  --glow-color: rgba(56, 189, 248, 0.6);
+	  --glow-soft: rgba(56, 189, 248, 0.26);
+	  --border-active: rgba(125, 211, 252, 0.95);
+	  color: #bae6fd;
+	  background: linear-gradient(
+		120deg,
+		rgba(56, 189, 248, 0.24),
+		rgba(14, 165, 233, 0.1),
+		rgba(226, 184, 66, 0.12)
+	  );
+	  border-color: rgba(56, 189, 248, 0.55);
+	}
+
+	/* Variasi 2: Zamrud / Emerald */
+	.official-badge--emerald {
+	  --glow-color: rgba(52, 211, 153, 0.58);
+	  --glow-soft: rgba(16, 185, 129, 0.24);
+	  --border-active: rgba(110, 231, 183, 0.95);
+	  color: #a7f3d0;
+	  background: linear-gradient(
+		120deg,
+		rgba(16, 185, 129, 0.24),
+		rgba(5, 150, 105, 0.1),
+		rgba(56, 189, 248, 0.12)
+	  );
+	  border-color: rgba(52, 211, 153, 0.55);
+	}
+
+	/* Variasi 3: Aurora Emas + Cyan */
+	.official-badge--aurora {
+	  --glow-color: rgba(250, 204, 21, 0.45);
+	  --glow-soft: rgba(56, 189, 248, 0.28);
+	  --border-active: rgba(254, 240, 138, 0.95);
+	  color: #f8fafc;
+	  background: linear-gradient(
+		120deg,
+		rgba(226, 184, 66, 0.24),
+		rgba(56, 189, 248, 0.2),
+		rgba(226, 184, 66, 0.24)
+	  );
+	  border-color: rgba(226, 184, 66, 0.55);
+	}
+
+	.official-badge--aurora:hover {
+	  box-shadow:
+		-8px 0 22px rgba(250, 204, 21, 0.48),
+		8px 0 24px rgba(56, 189, 248, 0.52),
+		0 8px 24px rgba(0, 0, 0, 0.35),
+		inset 0 0 14px rgba(255, 255, 255, 0.18);
+	}
 
     .status-dot {
       width: 7px;
@@ -575,9 +740,9 @@
         </div>
       </a>
 
-      <div class="official-badge">
+      <div class="official-badge official-badge--emerald">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>Menu Aktif</span>
+        <span>Sirampog Hebat - Brebes Beres</span>
       </div>
     </div>
   </header>
