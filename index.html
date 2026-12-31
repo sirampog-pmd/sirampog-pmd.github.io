@@ -803,11 +803,12 @@
     }
 
     .ticker-track {
-      display: flex;
-      width: max-content;
-      will-change: transform;
-      animation: tickerScroll 26s linear infinite;
-    }
+	  --ticker-duration: 26s;
+	  display: flex;
+	  width: max-content;
+	  will-change: transform;
+	  animation: tickerScroll var(--ticker-duration) linear infinite;
+	}
 
     /* Jeda halus saat kursor diarahkan agar teks mudah dibaca */
     .news-ticker:hover .ticker-track {
@@ -855,27 +856,32 @@
     }
 
     @media (max-width: 640px) {
-      .news-ticker-wrap {
-        padding: 0 16px;
-        margin-top: 12px;
-      }
+	  .news-ticker-wrap {
+		padding: 0 16px;
+		margin-top: 12px;
+	  }
 
-      .news-ticker {
-        border-radius: 16px;
-        padding: 8px 10px;
-        gap: 10px;
-      }
+	  .news-ticker {
+		border-radius: 16px;
+		padding: 8px 10px;
+		gap: 10px;
+	  }
 
-      .ticker-badge {
-        padding: 4px 9px;
-        font-size: 0.62rem;
-      }
+	  .ticker-badge {
+		padding: 4px 9px;
+		font-size: 0.62rem;
+	  }
 
-      .ticker-item {
-        font-size: 0.76rem;
-        padding: 0 14px;
-      }
-    }
+	  .ticker-track {
+		--ticker-duration: 44s;
+	  }
+
+	  .ticker-item {
+		font-size: 0.76rem;
+		padding: 0 14px;
+		white-space: nowrap;
+	  }
+	}
 
     @media (prefers-reduced-motion: reduce) {
       .bg-slide,
